@@ -14,6 +14,31 @@
 .nowline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--now) 60px,color-mix(in srgb,var(--now) 30%,transparent) 60px);pointer-events:none;translate:0 -1px}.nowline span{position:absolute;left:0;top:1px;translate:0 -50%;background:var(--now);color:var(--on-now);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.focus:before{width:300px;right:calc(16% + 20px - 150px)}.headtools{gap:4px}}@media(max-width:360px){nav button{padding:6px 4px}.headinner{gap:5px}.headtools{gap:0}}
 @media(prefers-reduced-motion:reduce){.running .stream,.running .grain,.running:before{animation:none}.focusbar{transition:none}}
+.byte{display:block;overflow:visible}.byte *{transform-box:view-box}
+.byte .only{display:none}.byte[data-mood=ready] .ready,.byte[data-mood=grumpy] .grumpy,.byte[data-mood=code] .code,.byte[data-mood=break] .break,.byte[data-mood=done] .done{display:inline}
+.byte .head{transform-origin:80px 100px}.byte .sleeve{fill:none;stroke:#7a58cb;stroke-width:14;stroke-linecap:round}.byte .edge{fill:none;stroke:#37226f;stroke-width:18;stroke-linecap:round}.byte .ink{fill:none;stroke:#2a1838;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.byte .torso{transform-origin:80px 140px;animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{transform:scaleY(1.025)}}
+.byte .blink{transform-origin:80px 69px;animation:blink 4s infinite}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+[data-mood=ready] .head{animation:tilt 2.4s ease-in-out infinite}@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.byte .wave{transform-origin:112px 118px;animation:wave .7s ease-in-out infinite}@keyframes wave{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(12deg)}}
+[data-mood=grumpy] .head{animation:no 2.6s ease-in-out infinite}@keyframes no{0%,55%,100%{transform:none}62%,78%{transform:translateX(-3px) rotate(-3deg)}70%,86%{transform:translateX(3px) rotate(3deg)}}
+.byte .huff{opacity:0;animation:huff 2.6s ease-out infinite}.byte .huff.l{--x:-14px}.byte .huff.r{--x:14px}@keyframes huff{0%,50%{opacity:0;transform:none}62%{opacity:.8}100%{opacity:0;transform:translate(var(--x),-16px)}}
+[data-mood=code] .head{animation:nod 1.8s ease-in-out infinite}@keyframes nod{0%,100%{transform:translateY(1px)}50%{transform:translateY(3px)}}
+.byte .read{animation:read 2.8s steps(5) infinite}@keyframes read{0%{transform:translate(-3px,3px)}100%{transform:translate(3px,3px)}}
+.byte .typeL{animation:type .3s ease-in-out infinite}.byte .typeR{animation:type .3s ease-in-out -.15s infinite}@keyframes type{50%{transform:translateY(-2.5px)}}
+.byte .glyph{font:700 13px Consolas,monospace;opacity:0;animation:rise 4.5s ease-out infinite}@keyframes rise{0%{opacity:0;transform:none}20%{opacity:.95}100%{opacity:0;transform:translateY(-44px)}}
+.byte .lit{animation:lit 2.8s steps(4) infinite}@keyframes lit{50%{opacity:.35}}.byte .load{width:calc(var(--spent,0%)*.2)}
+[data-mood=break] .head{animation:sip 3.6s ease-in-out infinite}@keyframes sip{0%,100%{transform:none}50%{transform:translateY(3px) rotate(-2deg)}}
+.byte .cup{animation:lift 3.6s ease-in-out infinite}@keyframes lift{50%{transform:translateY(-5px)}}
+.byte .fog{opacity:0;animation:fog 3.6s ease-in-out infinite}@keyframes fog{0%,30%,100%{opacity:0}60%{opacity:.75}}
+.byte .curl{fill:none;stroke:#e9e3f7;stroke-width:2.2;stroke-linecap:round;opacity:0;animation:curl 2.4s ease-out infinite}@keyframes curl{0%{opacity:0;transform:translateY(4px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
+[data-mood=done] .figure{animation:cheer .7s ease-in-out infinite}@keyframes cheer{50%{transform:translateY(-8px)}}
+.byte .armsUp{transform-origin:80px 118px;animation:shake .35s ease-in-out infinite}@keyframes shake{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.byte .spark{opacity:0;animation:spark 1.6s ease-out infinite}@keyframes spark{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(1)}}
+@media(prefers-reduced-motion:reduce){.byte *{animation:none!important}.byte .huff,.byte .glyph,.byte .curl,.byte .spark{opacity:.7}}
+.focus .byte{width:196px;flex:none;margin:-16px 0 -18px auto}.focus .byte+.glass{margin-left:3%}
+@media(max-width:900px){.focus .byte{width:160px}.focus .byte+.glass{width:170px;height:auto}}
+@media(max-width:720px){.focus .byte{width:min(44%,190px);margin:0 -8px 0 auto}.focus .byte+.glass{display:none}}
 @media(max-width:480px){.wordmark{display:none}}
 .insight{width:min(880px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:auto;overscroll-behavior:contain;color:#f4f3f6;color-scheme:dark;background:#19191c;border:1px solid #37363c;border-radius:20px;box-shadow:0 30px 90px #0009}
 .ins-body{padding:24px}.insight small,.insight dt,.insight dd span,.ins-head p,.ins-title span,.ins-today span,.ins-empty,.insight summary{color:#a9a6b1}
