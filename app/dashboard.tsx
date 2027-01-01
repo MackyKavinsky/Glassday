@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {tint,type Colors} from "./categories";
 import {validPlan,validHistory,type Plan} from "../shared/records";
 const DAY=86400000;
 const dateLabel=(t:number)=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Kuala_Lumpur"});
@@ -17,7 +18,7 @@ export function weekStats(plan:Plan,start:number,now:number){
   }));
   return {tasks:tasks.length,done,planned:tasks.reduce((a,t)=>a+t.duration,0),categories:[...categories].sort((a,b)=>b[1]-a[1]),daily};
 }
-export default function Dashboard({plan,today,now,restore,enabled}:{plan:Plan,today:string,now:number,restore:(p:Plan)=>Promise<boolean>,enabled:boolean}){
+export default function Dashboard({plan,colors,today,now,restore,enabled}:{plan:Plan,colors:Colors,today:string,now:number,restore:(p:Plan)=>Promise<boolean>,enabled:boolean}){
  const [offset,setOffset]=useState(0),[message,setMessage]=useState("");
  const midnight=Date.parse(today+"T00:00:00+08:00"),weekday=new Date(today+"T12:00:00Z").getUTCDay();
  const start=midnight-((weekday+6)%7)*DAY+offset*7*DAY;
@@ -30,7 +31,7 @@ export default function Dashboard({plan,today,now,restore,enabled}:{plan:Plan,to
  }
  return <div className="dash"><section className="dashhead"><h2>{dateLabel(start)} – {dateLabel(start+6*DAY)} {new Date(start+6*DAY).getUTCFullYear()}</h2><div><button onClick={()=>setOffset(offset-1)}>Previous</button><button onClick={()=>setOffset(0)}>This week</button><button onClick={()=>setOffset(offset+1)}>Next</button></div></section><div className="metrics">
  {[[hours(stats.planned),"Planned time"],[stats.tasks?Math.round(100*stats.done/stats.tasks)+"%":"—","Completion rate"],[stats.tasks?stats.done+" / "+stats.tasks:"0","Scheduled tasks complete"],[hours(focus),"Recorded focus time"]].map(([v,l])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div>
- <section className="summary"><h2>Planned time by category</h2>{stats.categories.length?stats.categories.map(([cat,min])=><div className="catrow" key={cat}><span>{cat}</span><div className="track"><i style={{width:100*min/stats.planned+"%"}}/></div><b>{hours(min)}</b></div>):<p className="muted">No tasks scheduled for this week.</p>}</section>
+ <section className="summary"><h2>Planned time by category</h2>{stats.categories.length?stats.categories.map(([cat,min])=><div className="catrow" key={cat} style={tint(colors,cat)}><span>{cat}</span><div className="track"><i style={{width:100*min/stats.planned+"%"}}/></div><b>{hours(min)}</b></div>):<p className="muted">No tasks scheduled for this week.</p>}</section>
  <section className="summary"><h2>Daily activity</h2><p className="muted">{plan.history?"Tracking since "+dateLabel(plan.history.since)+" "+new Date(plan.history.since).getFullYear()+".":"Activity tracking begins with your next saved change."} Focus measures running timer time. Completions count distinct tasks marked done each day, including tasks from Later.</p><table><thead><tr><th>Day</th><th>Tasks completed</th><th>Focus time</th></tr></thead><tbody>{stats.daily.map(d=>{const tracked=plan.history&&d.day+DAY>plan.history.since&&d.day<=now;return <tr key={d.day}><td>{dateLabel(d.day)}</td><td>{tracked?d.completions:"—"}</td><td>{tracked?hours(d.focus):"—"}</td></tr>})}</tbody></table></section>
  <details className="summary"><summary>Back up or move your planner</summary><p className="muted">Export a private copy of your tasks and recorded activity. Import it into an empty planner when moving hosts. A running timer is captured up to the export time.</p><button disabled={!enabled} onClick={backup}>Export planner</button>{!plan.tasks.length&&!plan.history?.sessions.length&&!plan.history?.completed.length&&<label>Import backup<input type="file" disabled={!enabled} accept=".json" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const b=JSON.parse(await f.text());if(!["glassday-v1","dayglass-v1"].includes(b.format)||!validPlan(b.plan)||(b.plan.history&&!validHistory(b.plan.history)))throw Error();setMessage(await restore(b.plan)?"Planner restored.":"Restore failed. Check the planner message above.")}catch{setMessage("Choose a valid GlassDay backup.")}}}/></label>}<p role="status">{message}</p></details></div>
 }
